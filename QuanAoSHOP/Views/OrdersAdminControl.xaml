@@ -1,0 +1,34 @@
+<UserControl x:Class="QuanAoSHOP.OrdersAdminControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="400" Width="780">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Trạng thái mới:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ComboBox x:Name="StatusCombo" Width="160" VerticalAlignment="Center">
+                <ComboBoxItem>Đang xử lý</ComboBoxItem>
+                <ComboBoxItem>Đang giao</ComboBoxItem>
+                <ComboBoxItem>Hoàn thành</ComboBoxItem>
+                <ComboBoxItem>Đã hủy</ComboBoxItem>
+            </ComboBox>
+            <Button Content="Cập nhật trạng thái" Click="UpdateStatus_Click" Margin="8,0,0,0" />
+        </StackPanel>
+
+        <ListView x:Name="OrdersList" Grid.Row="1">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Mã" DisplayMemberBinding="{Binding Id}" Width="80"/>
+                    <GridViewColumn Header="Ngày" DisplayMemberBinding="{Binding CreatedAt}" Width="160"/>
+                    <GridViewColumn Header="Khách" DisplayMemberBinding="{Binding CustomerName}" Width="200"/>
+                    <GridViewColumn Header="Tổng" DisplayMemberBinding="{Binding Total}" Width="120"/>
+                    <GridViewColumn Header="Trạng thái" DisplayMemberBinding="{Binding Status}" Width="120"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</UserControl>

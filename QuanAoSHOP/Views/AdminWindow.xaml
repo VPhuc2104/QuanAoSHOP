@@ -1,0 +1,19 @@
+<Window x:Class="QuanAoSHOP.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quản trị" Height="500" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Button Content="Sản phẩm" Click="OpenProductsAdmin_Click" Margin="0,0,10,0" />
+            <Button Content="Đơn hàng" Click="OpenOrders_Click" />
+            <Button Content="Báo cáo" Click="OpenReports_Click" Margin="10,0,0,0" />
+        </StackPanel>
+
+        <ContentControl x:Name="AdminContent" Grid.Row="1" />
+    </Grid>
+</Window>
